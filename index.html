@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rutina de Gimnasio (4 Días / 60-75 min)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #09090b; color: #f4f4f5; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { opacity: 0.4; }
+  </style>
+</head>
+<body class="min-h-screen pb-36 font-sans antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur">
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
+      <div>
+        <h1 class="text-base font-extrabold tracking-tight text-white sm:text-lg">
+          Rutina 4 Días <span class="text-amber-400">Recomposición</span>
+        </h1>
+        <p class="text-xs text-zinc-400">Hombre, 21 años • 1,85 m • 115 kg • 60-75 min</p>
+      </div>
+      <button id="btnOpenSettings" title="Configurar Google Sheets" class="flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:border-amber-500/60 hover:text-amber-400 transition">
+        <span>⚙️</span>
+        <span class="hidden sm:inline">Nube</span>
+      </button>
+    </div>
+
+    <!-- TABS -->
+    <nav class="mx-auto flex max-w-4xl gap-1 px-4 pb-2">
+      <button data-tab="entreno" class="tab-btn flex-1 rounded-lg bg-amber-500 px-3 py-2 text-xs font-bold text-zinc-950 transition">
+        Entrenamiento
+      </button>
+      <button data-tab="guia" class="tab-btn flex-1 rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-zinc-400 hover:text-white transition">
+        Semana y Guía
+      </button>
+      <button data-tab="registro" class="tab-btn flex-1 rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-zinc-400 hover:text-white transition">
+        Registro (4 Sem)
+      </button>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-4 pt-5">
+
+    <!-- TAB 1: ENTRENAMIENTO -->
+    <section id="tab-entreno" class="space-y-5">
+      <!-- Selector de Días -->
+      <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <button data-day="dia1" class="day-btn rounded-xl border border-amber-500 bg-amber-500/15 p-3 text-left transition">
+          <div class="text-xs font-bold text-amber-400">DÍA 1</div>
+          <div class="mt-0.5 text-xs font-semibold text-white">Pecho, Hombros y Tríceps</div>
+        </button>
+        <button data-day="dia2" class="day-btn rounded-xl border border-zinc-800 bg-zinc-900 p-3 text-left transition hover:border-zinc-700">
+          <div class="text-xs font-bold text-zinc-400">DÍA 2</div>
+          <div class="mt-0.5 text-xs font-semibold text-zinc-200">Piernas y Abdomen</div>
+        </button>
+        <button data-day="dia3" class="day-btn rounded-xl border border-zinc-800 bg-zinc-900 p-3 text-left transition hover:border-zinc-700">
+          <div class="text-xs font-bold text-zinc-400">DÍA 3</div>
+          <div class="mt-0.5 text-xs font-semibold text-zinc-200">Espalda y Bíceps</div>
+        </button>
+        <button data-day="dia4" class="day-btn rounded-xl border border-zinc-800 bg-zinc-900 p-3 text-left transition hover:border-zinc-700">
+          <div class="text-xs font-bold text-zinc-400">DÍA 4</div>
+          <div class="mt-0.5 text-xs font-semibold text-zinc-200">Cuerpo Completo</div>
+        </button>
+      </div>
+
+      <!-- Progreso del día -->
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="dayTitle" class="text-base font-bold text-white">Día 1 – Pecho, Hombros y Tríceps</h2>
+            <p class="text-xs text-zinc-400">Calentar 5-10 min en elíptica antes de empezar • Sin llegar al fallo</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="progressText" class="text-sm font-extrabold text-emerald-40
